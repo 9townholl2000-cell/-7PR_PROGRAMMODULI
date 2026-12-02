@@ -1,0 +1,35 @@
+﻿<Page x:Class="Sherov_CulturalCenterAuth_6.Pages.AuthoPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Sherov_CulturalCenterAuth_6.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="550" d:DesignWidth="800"
+      Title="Авторизация"
+      Background="White">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="200"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <TextBlock Text="Логин:"/>
+            <TextBox x:Name="tbLogin"/>
+
+            <TextBlock Text="Пароль:"/>
+            <PasswordBox x:Name="pbPassword"/>
+
+            <TextBlock x:Name="tblCaptchaLabel" Text="Введите капчу:" Visibility="Collapsed"/>
+            <TextBlock x:Name="tblCaptchaCode" FontWeight="Bold" FontSize="20" TextDecorations="Strikethrough" Visibility="Collapsed"/>
+            <TextBox x:Name="tbCaptchaInput" Visibility="Collapsed"/>
+
+            <StackPanel Orientation="Horizontal" Margin="0,15,0,0" HorizontalAlignment="Center">
+                <Button x:Name="btnGuestLogin" Content="Войти как гость" Click="btnGuestLoginClick"/>
+                <Button x:Name="btnLogin" Content="Войти" Click="btnLoginClick"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Page>
