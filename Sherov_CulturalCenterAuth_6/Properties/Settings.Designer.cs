@@ -26,5 +26,14 @@ namespace Sherov_CulturalCenterAuth_6.Properties
                 return defaultInstance;
             }
         }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("2000-01-01T00:00:00")]
+        public global::System.DateTime LockoutEndTime
+        {
+            get { return ((global::System.DateTime)(this["LockoutEndTime"])); }
+            set { this["LockoutEndTime"] = value; }
+        }
     }
 }

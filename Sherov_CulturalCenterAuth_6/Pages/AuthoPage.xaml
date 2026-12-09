@@ -15,16 +15,28 @@
             <ColumnDefinition Width="200"/>
         </Grid.ColumnDefinitions>
 
-        <StackPanel Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center">
-            <TextBlock Text="Логин:"/>
-            <TextBox x:Name="tbLogin"/>
+        <StackPanel Grid.Column="1" Width="300" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <StackPanel x:Name="spForm">
+                <TextBlock Text="Логин:"/>
+                <TextBox x:Name="tbLogin"/>
 
-            <TextBlock Text="Пароль:"/>
-            <PasswordBox x:Name="pbPassword"/>
+                <TextBlock Text="Пароль:"/>
+                <PasswordBox x:Name="pbPassword"/>
+                <TextBox x:Name="tbPasswordVisible" Visibility="Collapsed"/>
+                <CheckBox x:Name="cbShowPassword" Content="Показать пароль" Margin="0,5,0,0"
+                          Checked="cbShowPasswordChanged" Unchecked="cbShowPasswordChanged"/>
 
-            <TextBlock x:Name="tblCaptchaLabel" Text="Введите капчу:" Visibility="Collapsed"/>
-            <TextBlock x:Name="tblCaptchaCode" FontWeight="Bold" FontSize="20" TextDecorations="Strikethrough" Visibility="Collapsed"/>
-            <TextBox x:Name="tbCaptchaInput" Visibility="Collapsed"/>
+                <StackPanel x:Name="spCaptcha" Visibility="Collapsed" Margin="0,10,0,0">
+                    <TextBlock Text="Введите капчу:"/>
+                    <TextBlock x:Name="tblCaptchaCode" FontWeight="Bold" FontSize="20" TextDecorations="Strikethrough"/>
+                    <TextBox x:Name="tbCaptchaInput"/>
+                    <Button x:Name="btnRefreshCaptcha" Content="Обновить CAPTCHA" Width="170" Margin="0,5,0,0" Click="btnRefreshCaptchaClick"/>
+                </StackPanel>
+
+                <TextBlock x:Name="tblAttempts" Foreground="DarkOrange" Visibility="Collapsed" Margin="0,5,0,0"/>
+            </StackPanel>
+
+            <TextBlock x:Name="tblLockout" Foreground="Red" TextWrapping="Wrap" Visibility="Collapsed" Margin="0,10,0,0"/>
 
             <StackPanel Orientation="Horizontal" Margin="0,15,0,0" HorizontalAlignment="Center">
                 <Button x:Name="btnGuestLogin" Content="Войти как гость" Click="btnGuestLoginClick"/>

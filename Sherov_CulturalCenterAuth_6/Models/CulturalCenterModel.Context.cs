@@ -37,6 +37,7 @@ namespace Sherov_CulturalCenterAuth_6.Models
         public virtual DbSet<Exhibitions> Exhibitions { get; set; }
         public virtual DbSet<ExhibitionTypes> ExhibitionTypes { get; set; }
         public virtual DbSet<Halls> Halls { get; set; }
+        public virtual DbSet<LoginHistory> LoginHistory { get; set; }
         public virtual DbSet<ReportTypes> ReportTypes { get; set; }
         public virtual DbSet<Roles> Roles { get; set; }
         public virtual DbSet<Specializations> Specializations { get; set; }
